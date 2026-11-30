@@ -46,7 +46,7 @@ h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:600;
 .work{border-left:2px solid var(--anth);padding:48px 0 64px clamp(28px,3vw,56px)}
 
 .avatar{width:min(180px,60vw);aspect-ratio:1;border-radius:50%;border:3px solid var(--anth);display:grid;place-items:center;background:var(--soft);overflow:hidden;margin-bottom:28px}
-.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .avatar span{font-family:"Space Grotesk",sans-serif;font-size:64px;font-weight:500;color:var(--anth)}
 .profile h1{font-size:clamp(36px,4vw,48px);letter-spacing:-.02em}
 .facts{list-style:none;padding:0;margin:20px 0 28px}
@@ -156,9 +156,7 @@ footer .in{max-width:1680px;margin:0 auto;padding:24px max(5vw,16px);display:fle
 <main class="sheet" id="top">
 
   <aside class="profile" id="contact">
-    <!-- Foto: Datei "photo.jpg" in den Ordner legen und die nächste Zeile ersetzen durch:
-         <div class="avatar"><img src="photo.jpg" alt="Nick Stieve"></div> -->
-    <div class="avatar" aria-hidden="true"><span>NS</span></div>
+    <div class="avatar"><img src="photo.jpg" alt="Nick Stieve" width="600" height="600"></div>
     <div>
       <h1>Nick Stieve</h1>
       <p class="bio">Business Administration student at the University of Mannheim with a focus on finance, currently on exchange at the University of Florida. Interested in M&amp;A, corporate restructuring and strategic management.</p>
