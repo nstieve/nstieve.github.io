@@ -53,11 +53,11 @@ h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:600;
 .cpop small{display:block;color:var(--mut);font-size:13px}
 
 /* sheet */
-.sheet{max-width:1680px;margin:0 auto;padding:0 max(3vw,16px);display:grid;grid-template-columns:minmax(280px,380px) minmax(0,1fr);min-height:calc(100vh - 64px)}
-.profile{padding:48px 40px 48px 0;position:sticky;top:64px;align-self:start}
-.work{border-left:2px solid var(--anth);padding:48px 0 64px clamp(28px,3vw,56px)}
+.sheet{max-width:1680px;margin:0 auto;padding:0 max(3vw,16px);display:grid;grid-template-columns:minmax(280px,380px) minmax(0,1fr);min-height:calc(100vh / var(--z) - 64px - 68px)}
+.profile{padding:32px 40px 24px 0;position:sticky;top:64px;align-self:start}
+.work{border-left:2px solid var(--anth);padding:36px 0 40px clamp(28px,3vw,56px)}
 
-.avatar{width:min(180px,60vw);aspect-ratio:1;border-radius:50%;border:3px solid var(--anth);display:grid;place-items:center;background:var(--soft);overflow:hidden;margin-bottom:28px}
+.avatar{width:min(150px,60vw);aspect-ratio:1;border-radius:50%;border:3px solid var(--anth);display:grid;place-items:center;background:var(--soft);overflow:hidden;margin-bottom:18px}
 .avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .avatar span{font-family:"Space Grotesk",sans-serif;font-size:64px;font-weight:500;color:var(--anth)}
 .profile h1{font-size:clamp(36px,4vw,48px);letter-spacing:-.02em}
@@ -71,12 +71,12 @@ h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:600;
 .field{display:block;color:var(--ink);margin-bottom:6px}
 .school{margin-top:14px}
 .school small{display:block;color:var(--mut);font-size:13px}
-.edu{margin:28px 0 28px;padding-top:20px;border-top:1px solid var(--line)}
+.edu{margin:20px 0 20px;padding-top:16px;border-top:1px solid var(--line)}
 .edu-label{margin:0 0 6px;font-size:13px;color:var(--mut)}
 .deg{margin:0 0 20px;text-align:left;font-size:22px;line-height:1.2}
 .deg span{display:block;margin-top:4px;font-family:Inter,system-ui,sans-serif;font-weight:400;font-size:15px;color:var(--mut)}
 .tl{list-style:none;margin:0;padding:0}
-.tl>li{position:relative;padding:0 0 20px 20px}
+.tl>li{position:relative;padding:0 0 8px 20px}
 .tl>li:last-child{padding-bottom:0}
 .tl>li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--anth)}
 .tl-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
@@ -92,7 +92,7 @@ h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:600;
 .ranks b{display:block;font-weight:600}
 .ranks span{display:block;color:var(--mut);font-size:13px}
 .more{font-size:14px;color:var(--mut);text-underline-offset:3px;display:inline-block;padding:6px 0}
-.sub{margin:12px 0 6px;font-size:15px;font-weight:600;color:var(--mut);display:flex;align-items:center;gap:10px}
+.sub{margin:8px 0 0;font-size:15px;font-weight:600;color:var(--mut);display:flex;align-items:center;gap:10px}
 .docs{list-style:none;padding:0;margin:0 0 4px;border-top:1px solid var(--line)}
 .docs li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .ft{font-size:12px;font-weight:600;width:46px;text-align:center;padding:5px 0;border-radius:6px;border:1.5px solid var(--anth)}
@@ -109,18 +109,18 @@ h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:600;
 
 /* work column */
 .work h2{font-size:clamp(32px,3.6vw,44px);letter-spacing:-.02em}
-.lead{color:var(--mut);margin:10px 0 0;max-width:80ch}
-.group{margin-top:26px}
-.ghead{display:flex;align-items:baseline;gap:12px;padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:6px}
-.ghead h3{font-size:22px}
+.lead{color:var(--mut);margin:6px 0 0;max-width:80ch}
+.group{margin-top:12px}
+.ghead{display:flex;align-items:baseline;gap:12px;padding-bottom:4px;border-bottom:1px solid var(--line);margin-bottom:2px}
+.ghead h3{font-size:20px}
 .ghead .tag{font-size:13px;font-weight:600;color:var(--on);background:var(--anth);padding:2px 8px;border-radius:5px}
 .ghead .n{margin-left:auto;color:var(--mut);font-size:14px}
 
 .card{border:0;border-radius:0;margin-bottom:2px;background:var(--bg);transition:border-color .2s}
-.card summary{list-style:none;cursor:pointer;padding:8px 0;display:flex;align-items:center;gap:14px;border-radius:6px}
+.card summary{list-style:none;cursor:pointer;padding:5px 0;display:flex;align-items:center;gap:14px;border-radius:6px}
 .card .ln{flex:1 1 auto;min-width:24px;height:1.5px;background:var(--link);opacity:.55}
 .card summary::-webkit-details-marker{display:none}
-.card .t{flex:0 1 auto;color:var(--link);font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:18px;line-height:1.25}
+.card .t{flex:0 1 auto;color:var(--link);font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:17px;line-height:1.25}
 .card .m{color:var(--mut);font-size:14px}
 .card .y{color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums;text-align:right}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) 170px 90px 32px;gap:20px;padding:0 21px 8px;font-size:13px;color:var(--mut)}
@@ -135,20 +135,20 @@ h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:600;
 .body li{margin:4px 0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0;list-style:none}
 .chips li{font-size:13px;padding:3px 10px;border-radius:20px;background:var(--soft);margin:0}
-.empty{padding:8px 0;font-style:italic;color:var(--mut);font-size:15px}
+.empty{padding:5px 0;font-style:italic;color:var(--mut);font-size:15px}
 
-.rule{border:0;margin:34px 0 0}
-.arch{padding-bottom:16px;border-bottom:2px solid var(--anth);margin-bottom:24px}
-.sec{font-size:clamp(24px,2.3vw,30px);letter-spacing:-.01em;margin:0 0 4px}
-.creds{list-style:none;padding:0;margin:12px 0 0}
+.rule{border:0;margin:18px 0 0}
+.arch{padding-bottom:10px;border-bottom:2px solid var(--anth);margin-bottom:14px}
+.sec{font-size:clamp(22px,2vw,27px);letter-spacing:-.01em;margin:0 0 2px}
+.creds{list-style:none;padding:0;margin:4px 0 0}
 .creds>li{display:block;padding:0;border:0}
-.card.plain{display:flex;align-items:center;gap:14px;padding:8px 0}
+.card.plain{display:flex;align-items:center;gap:14px;padding:5px 0}
 .card.plain .ln{margin-right:42px}
 .card.plain .t{color:var(--ink)}
 .card.plain .ln{background:var(--line);opacity:1}
 
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
-footer .in{max-width:1680px;margin:0 auto;padding:24px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer .in{max-width:1680px;margin:0 auto;padding:22px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 
 @media (max-width:1050px){
   .card .m,.card .y{grid-column:1;text-align:left}
@@ -173,11 +173,13 @@ footer .in{max-width:1680px;margin:0 auto;padding:24px max(5vw,16px);display:fle
 }
 
 /* Großbildschirme: alles proportional mitwachsen lassen */
-@media (min-width:1800px){body{zoom:1.15}}
-@media (min-width:2100px){body{zoom:1.3}}
-@media (min-width:2400px){body{zoom:1.5}}
-@media (min-width:3000px){body{zoom:1.8}}
-@media (min-width:3600px){body{zoom:2.1}}
+:root{--z:1}
+body{zoom:var(--z)}
+@media (min-width:1800px){:root{--z:1.15}}
+@media (min-width:2100px){:root{--z:1.3}}
+@media (min-width:2400px){:root{--z:1.5}}
+@media (min-width:3000px){:root{--z:1.8}}
+@media (min-width:3600px){:root{--z:2.1}}
 </style>
 </head>
 <body>
@@ -216,22 +218,12 @@ footer .in{max-width:1680px;margin:0 auto;padding:24px max(5vw,16px);display:fle
               <a class="uni" href="https://www.bwl.uni-mannheim.de/en/about/about/rankings/" target="_blank" rel="noopener">University of Mannheim ↗</a>
               <span class="when">2024–2027</span>
             </div>
-            <p class="where">Mannheim, Germany</p>
-            <dl class="rk">
-              <dt>#1</dt><dd>in Germany, Accounting &amp; Finance<span>QS by Subject 2026</span></dd>
-              <dt>#33</dt><dd>worldwide, Business &amp; Economics<span>THE by Subject 2026</span></dd>
-            </dl>
           </li>
           <li>
             <div class="tl-head">
               <a class="uni" href="https://warrington.ufl.edu/why-warrington/rankings/" target="_blank" rel="noopener">University of Florida ↗</a>
               <span class="when">2026</span>
             </div>
-            <p class="where">Gainesville, USA · Exchange semester</p>
-            <dl class="rk">
-              <dt>#8</dt><dd>public university in the U.S.<span>U.S. News Best Colleges 2027</span></dd>
-              <dt>Top 25</dt><dd>undergraduate business in the U.S.<span>U.S. News Best Colleges 2026</span></dd>
-            </dl>
           </li>
         </ul>
       </section>
