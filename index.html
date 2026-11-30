@@ -260,12 +260,13 @@ footer .in{max-width:1680px;margin:0 auto;padding:24px max(5vw,16px);display:fle
   /* ---- INHALT HIER BEARBEITEN ----
      Aufbau: Kategorie (groups) -> Unterkategorie (subs) -> Projekt (items) -> Dokumente (docs).
      Neues Dokument: Datei in den Ordner "models/" legen und einen Eintrag in "docs" anlegen.
-     ready: true, sobald die Datei wirklich hochgeladen ist (sonst steht dort "Coming soon"). */
+     ready: true, sobald die Datei wirklich hochgeladen ist (sonst steht dort "Coming soon").
+     Projekttitel immer: Thema – Firma (z. B. 'DCF valuation – ASML Holding'). */
   const groups = [
     {id:'fin', title:'Finance', tag:'FIN', subs:[
       {title:'Valuation', items:[
         {
-          title:'ASML Holding – DCF valuation',
+          title:'DCF valuation – ASML Holding',
           type:'Excel model', year:'2026',
           chips:['3-statement projections','WACC','DCF','Equity valuation'],
           text:'Full valuation of ASML, the Dutch maker of lithography systems for chip production. The model projects the income statement and balance sheet, derives free cash flows and discounts them at the estimated WACC.',
