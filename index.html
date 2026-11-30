@@ -92,14 +92,14 @@ h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:600;
 
 .card{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--bg);transition:border-color .2s}
 .card[open]{border-color:var(--anth)}
-.card summary{list-style:none;cursor:pointer;padding:16px 20px;display:grid;grid-template-columns:minmax(0,1fr) 170px 90px 32px;gap:4px 20px;align-items:center;border-radius:12px}
+.card summary{list-style:none;cursor:pointer;padding:16px 20px;display:grid;grid-template-columns:minmax(0,1fr) 32px;gap:4px 20px;align-items:center;border-radius:12px}
 .card summary::-webkit-details-marker{display:none}
 .card .t{color:var(--link);font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:18px;line-height:1.25}
 .card .m{color:var(--mut);font-size:14px}
 .card .y{color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums;text-align:right}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) 170px 90px 32px;gap:20px;padding:0 21px 8px;font-size:13px;color:var(--mut)}
 .cols span:nth-child(3){text-align:right}
-.card .chev{grid-column:4;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--link);color:var(--link);display:grid;place-items:center;transition:transform .2s}
+.card .chev{grid-column:2;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--link);color:var(--link);display:grid;place-items:center;transition:transform .2s}
 .card[open] .chev{transform:rotate(45deg)}
 .card summary:hover{background:var(--linkbg)}
 .body{padding:4px 20px 20px;max-width:900px}
@@ -123,7 +123,6 @@ footer .in{max-width:1680px;margin:0 auto;padding:24px max(5vw,16px);display:fle
 @media (max-width:1050px){
   .card summary{padding:16px;grid-template-columns:minmax(0,1fr) 32px}
   .card .m,.card .y{grid-column:1;text-align:left}
-  .card .chev{grid-column:2;grid-row:1/4}
   .cols{display:none}
   .docs li{grid-template-columns:auto minmax(0,1fr);}
   .docs .btn{grid-column:2;justify-self:start}
@@ -280,8 +279,6 @@ footer .in{max-width:1680px;margin:0 auto;padding:24px max(5vw,16px);display:fle
     <details class="card">
       <summary>
         <span class="t">${esc(p.title)}</span>
-        <span class="m">${esc(p.type)}${p.docs.length ? ' · ' + p.docs.length + (p.docs.length === 1 ? ' file' : ' files') : ''}</span>
-        <span class="y">${esc(p.year)}</span>
         <span class="chev" aria-hidden="true">+</span>
       </summary>
       <div class="body">
@@ -297,7 +294,6 @@ footer .in{max-width:1680px;margin:0 auto;padding:24px max(5vw,16px);display:fle
     return `<div class="group">
       <div class="ghead"><span class="tag">${esc(g.tag)}</span><h3>${esc(g.title)}</h3>
         <span class="n">${n} ${n === 1 ? 'project' : 'projects'}</span></div>
-      <div class="cols" aria-hidden="true"><span>Project</span><span>Type</span><span>Year</span><span></span></div>
       ${g.subs.length ? g.subs.map(s => `
         <div class="sub">${esc(s.title)}</div>
         ${s.items.length ? s.items.map(card).join('') : '<div class="empty">More coming soon.</div>'}
