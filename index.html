@@ -137,7 +137,9 @@ h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:600;
 .chips li{font-size:13px;padding:3px 10px;border-radius:20px;background:var(--soft);margin:0}
 .empty{padding:8px 0;font-style:italic;color:var(--mut);font-size:15px}
 
-.rule{border:0;border-top:2px solid var(--anth);margin:36px 0 24px}
+.rule{border:0;margin:34px 0 0}
+.arch{padding-bottom:16px;border-bottom:2px solid var(--anth);margin-bottom:24px}
+.sec{font-size:clamp(24px,2.3vw,30px);letter-spacing:-.01em;margin:0 0 4px}
 .creds{list-style:none;padding:0;margin:12px 0 0}
 .creds>li{display:block;padding:0;border:0}
 .card.plain{display:flex;align-items:center;gap:14px;padding:8px 0}
@@ -242,16 +244,20 @@ footer .in{max-width:1680px;margin:0 auto;padding:24px max(5vw,16px);display:fle
   </aside>
 
   <section class="work">
+    <header class="arch">
+      <h2>Data Archive</h2>
+      <p class="lead">Work samples and accreditations – click a row for details and downloads.</p>
+    </header>
+
     <div id="projects">
-      <h2>Work samples</h2>
-      <p class="lead">Data Archive – click a row for details and downloads.</p>
+      <h3 class="sec">Work samples</h3>
       <div id="groups"></div>
     </div>
 
     <hr class="rule">
 
     <div id="accreditation">
-      <h2>Accreditation</h2>
+      <h3 class="sec">Accreditation</h3>
       <ul class="creds" id="creds"></ul>
     </div>
   </section>
