@@ -61,12 +61,12 @@ h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:600;
 .school small{display:block;color:var(--mut);font-size:13px}
 .edu{margin:28px 0 28px;padding-top:20px;border-top:1px solid var(--line)}
 .edu-label{margin:0 0 6px;font-size:13px;color:var(--mut)}
-.deg{margin:0 0 18px;line-height:1.4}
-.deg b{display:block;font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:19px}
+.deg{margin:0 0 20px;text-align:center;font-size:22px;line-height:1.2}
+.deg span{display:block;margin-top:4px;font-family:Inter,system-ui,sans-serif;font-weight:400;font-size:15px;color:var(--mut)}
 .tl{list-style:none;margin:0;padding:0}
-.tl>li{position:relative;padding:0 0 22px 22px;border-left:2px solid var(--line);margin-left:5px}
-.tl>li:last-child{border-left-color:transparent;padding-bottom:0}
-.tl>li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--anth)}
+.tl>li{position:relative;padding:0 0 20px 20px}
+.tl>li:last-child{padding-bottom:0}
+.tl>li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--anth)}
 .tl-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .when{font-size:14px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
 .where{margin:2px 0 10px;font-size:14px;color:var(--mut)}
@@ -181,10 +181,9 @@ footer .in{max-width:1680px;margin:0 auto;padding:24px max(5vw,16px);display:fle
     </div>
     <div class="rest">
       <section class="edu" aria-label="Education">
-        <p class="edu-label">Education</p>
-        <p class="deg"><b>Bachelor of Science</b> Finance, Business Administration</p>
+        <h3 class="deg">Bachelor of Science<span>Finance, Business Administration</span></h3>
 
-        <ol class="tl">
+        <ul class="tl">
           <li>
             <div class="tl-head">
               <a class="uni" href="https://www.bwl.uni-mannheim.de/en/about/about/rankings/" target="_blank" rel="noopener">University of Mannheim ↗</a>
@@ -207,7 +206,7 @@ footer .in{max-width:1680px;margin:0 auto;padding:24px max(5vw,16px);display:fle
               <dt>Top 25</dt><dd>undergraduate business in the U.S.<span>U.S. News Best Colleges 2026</span></dd>
             </dl>
           </li>
-        </ol>
+        </ul>
       </section>
       <div class="links">
         <a class="btn fill" href="mailto:nick.o.stieve@gmail.com">Email me</a>
