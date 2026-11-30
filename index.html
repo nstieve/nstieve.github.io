@@ -287,7 +287,16 @@ footer .in{max-width:1680px;margin:0 auto;padding:24px max(5vw,16px);display:fle
           ]
         }
       ]},
-      {title:'Portfolio Construction', items:[]}
+      {title:'Portfolio', items:[
+        {
+          title:'Construction – Essential Industries Fund',
+          type:'Portfolio', year:'2026',
+          chips:[],
+          text:'Details and files coming soon.',
+          points:[],
+          docs:[]
+        }
+      ]}
     ]},
     {id:'eng', title:'Engineering', tag:'ENG', subs:[
       {title:'Aircraft interiors', items:[
@@ -330,7 +339,7 @@ footer .in{max-width:1680px;margin:0 auto;padding:24px max(5vw,16px);display:fle
         <span class="chev" aria-hidden="true">+</span>
       </summary>
       <div class="body">
-        <ul class="chips">${p.chips.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+        ${p.chips.length ? `<ul class="chips">${p.chips.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
         <p>${esc(p.text)}</p>
         ${p.points.length ? `<ul class="pts">${p.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
         ${p.docs.length ? `<ul class="docs">${p.docs.map(doc).join('')}</ul>` : ''}
