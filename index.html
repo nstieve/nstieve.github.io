@@ -116,25 +116,26 @@ h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:600;
 .ghead .tag{font-size:13px;font-weight:600;color:var(--on);background:var(--anth);padding:2px 8px;border-radius:5px}
 .ghead .n{margin-left:auto;color:var(--mut);font-size:14px}
 
-.card{border:1px solid var(--line);border-radius:10px;margin-bottom:6px;background:var(--bg);transition:border-color .2s}
-.card[open]{border-color:var(--anth)}
-.card summary{list-style:none;cursor:pointer;padding:11px 18px;display:grid;grid-template-columns:minmax(0,1fr) 32px;gap:4px 20px;align-items:center;border-radius:12px}
+.card{border:0;border-radius:0;margin-bottom:2px;background:var(--bg);transition:border-color .2s}
+.card summary{list-style:none;cursor:pointer;padding:8px 0;display:flex;align-items:center;gap:14px;border-radius:6px}
+.card .ln{flex:1 1 auto;min-width:24px;height:1.5px;background:var(--link);opacity:.55}
 .card summary::-webkit-details-marker{display:none}
-.card .t{color:var(--link);font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:18px;line-height:1.25}
+.card .t{flex:0 1 auto;color:var(--link);font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:18px;line-height:1.25}
 .card .m{color:var(--mut);font-size:14px}
 .card .y{color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums;text-align:right}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) 170px 90px 32px;gap:20px;padding:0 21px 8px;font-size:13px;color:var(--mut)}
 .cols span:nth-child(3){text-align:right}
-.card .chev{grid-column:2;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--link);color:var(--link);display:grid;place-items:center;transition:transform .2s}
+.card .chev{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--link);color:var(--link);display:grid;place-items:center;transition:transform .2s}
 .card[open] .chev{transform:rotate(45deg)}
-.card summary:hover{background:var(--linkbg)}
-.body{padding:4px 20px 20px;max-width:900px}
+.card summary:hover .t{text-decoration:underline;text-underline-offset:4px}
+.card summary:hover .ln{opacity:1}
+.body{padding:4px 0 16px;max-width:900px}
 .body p{margin:0 0 12px;max-width:68ch}
 .body ul.pts{margin:0 0 18px;padding-left:20px}
 .body li{margin:4px 0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0;list-style:none}
 .chips li{font-size:13px;padding:3px 10px;border-radius:20px;background:var(--soft);margin:0}
-.empty{border:1.5px dashed var(--line);border-radius:10px;padding:10px 18px;color:var(--mut);font-size:15px}
+.empty{padding:8px 0;font-style:italic;color:var(--mut);font-size:15px}
 
 .rule{border:0;border-top:2px solid var(--anth);margin:36px 0 24px}
 .creds{list-style:none;padding:0;margin:12px 0 0}
@@ -147,7 +148,6 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 footer .in{max-width:1680px;margin:0 auto;padding:24px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 
 @media (max-width:1050px){
-  .card summary{padding:16px;grid-template-columns:minmax(0,1fr) 32px}
   .card .m,.card .y{grid-column:1;text-align:left}
   .cols{display:none}
   .docs li{grid-template-columns:auto minmax(0,1fr);}
@@ -167,7 +167,6 @@ footer .in{max-width:1680px;margin:0 auto;padding:24px max(5vw,16px);display:fle
   .profile{grid-template-columns:minmax(0,1fr)}
   .avatar{width:132px;margin-bottom:20px}
 
-  .body{padding:0 18px 18px}
 }
 
 /* Großbildschirme: alles proportional mitwachsen lassen */
@@ -326,6 +325,7 @@ footer .in{max-width:1680px;margin:0 auto;padding:24px max(5vw,16px);display:fle
     <details class="card">
       <summary>
         <span class="t">${esc(p.title)}</span>
+        <span class="ln" aria-hidden="true"></span>
         <span class="chev" aria-hidden="true">+</span>
       </summary>
       <div class="body">
