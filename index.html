@@ -55,6 +55,10 @@ h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:600;
 .facts b{font-weight:600}
 .facts small{display:block;color:var(--mut);font-size:14px}
 .bio{margin:14px 0 0;color:var(--mut);max-width:40ch}
+.deg>b{display:block;font-size:17px}
+.field{display:block;color:var(--ink);margin-bottom:6px}
+.school{margin-top:14px}
+.school small{display:block;color:var(--mut);font-size:13px}
 .uni{font-weight:500;color:var(--link);text-underline-offset:3px}
 .ranks{list-style:none;padding:0;margin:10px 0 6px;font-size:14px}
 .ranks li{padding:5px 0 5px 10px;border-left:2px solid var(--anth);margin:6px 0;display:block}
@@ -163,15 +167,27 @@ footer .in{max-width:1680px;margin:0 auto;padding:24px max(5vw,16px);display:fle
     </div>
     <div class="rest">
       <ul class="facts">
-        <li><div><b>Bachelor of Science</b>
-          <small><a class="uni" href="https://www.bwl.uni-mannheim.de/en/about/about/rankings/" target="_blank" rel="noopener">University of Mannheim ↗</a> · 2024–2027</small>
-          <ul class="ranks">
-            <li><b>#1 in Germany</b> Accounting &amp; Finance <span>QS by Subject 2026</span></li>
-            <li><b>#33 worldwide</b> Business &amp; Economics <span>THE by Subject 2026</span></li>
-          </ul>
+        <li><div class="deg"><b>Bachelor of Science</b>
+          <span class="field">Finance, Business Administration</span>
+
+          <div class="school">
+            <a class="uni" href="https://www.bwl.uni-mannheim.de/en/about/about/rankings/" target="_blank" rel="noopener">University of Mannheim ↗</a>
+            <small>Germany · 2024–2027</small>
+            <ul class="ranks">
+              <li><b>#1 in Germany</b> Accounting &amp; Finance <span>QS by Subject 2026</span></li>
+              <li><b>#33 worldwide</b> Business &amp; Economics <span>THE by Subject 2026</span></li>
+            </ul>
+          </div>
+
+          <div class="school">
+            <a class="uni" href="https://warrington.ufl.edu/why-warrington/rankings/" target="_blank" rel="noopener">University of Florida ↗</a>
+            <small>USA · Exchange semester 2026</small>
+            <ul class="ranks">
+              <li><b>#8 public university in the U.S.</b> National ranking <span>U.S. News Best Colleges 2027</span></li>
+              <li><b>Top 25 in the U.S.</b> Undergraduate business <span>U.S. News Best Colleges 2026</span></li>
+            </ul>
+          </div>
         </div></li>
-        <li><div><b>Business Administration</b><small>Focus: Finance</small></div></li>
-        <li><div><b>Exchange semester</b><small>University of Florida, USA</small></div></li>
       </ul>
       <div class="links">
         <a class="btn fill" href="mailto:nick.o.stieve@gmail.com">Email me</a>
