@@ -40,6 +40,18 @@ h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:600;
 .nav a{text-decoration:none;color:var(--link);padding:10px 12px;border-radius:8px;font-size:15px}
 .nav a:hover,.nav a:focus-visible{background:var(--linkbg)}
 
+.nav{align-items:center}
+.cmenu{position:relative}
+.cbtn{font:inherit;font-size:15px;color:var(--link);background:none;border:0;padding:10px 12px;border-radius:8px;cursor:pointer;min-height:44px}
+.cbtn:hover,.cbtn[aria-expanded=true]{background:var(--linkbg)}
+.cbtn:focus-visible,.cpop a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.cpop{position:absolute;right:0;top:calc(100% + 6px);min-width:260px;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.12);padding:6px;z-index:10}
+.cpop[hidden]{display:none}
+.cpop a{display:block;text-decoration:none;padding:10px 12px;border-radius:8px;color:var(--link)}
+.cpop a:hover{background:var(--linkbg)}
+.cpop b{display:block;font-weight:600;font-size:15px}
+.cpop small{display:block;color:var(--mut);font-size:13px}
+
 /* sheet */
 .sheet{max-width:1680px;margin:0 auto;padding:0 max(3vw,16px);display:grid;grid-template-columns:minmax(280px,380px) minmax(0,1fr);min-height:calc(100vh - 64px)}
 .profile{padding:48px 40px 48px 0;position:sticky;top:64px;align-self:start}
@@ -152,7 +164,7 @@ footer .in{max-width:1680px;margin:0 auto;padding:24px max(5vw,16px);display:fle
 }
 @media (max-width:600px){
   .nav{flex-wrap:nowrap;gap:0}
-  .nav a{padding:10px 6px;font-size:14px;white-space:nowrap}
+  .nav a,.cbtn{padding:10px 6px;font-size:14px;white-space:nowrap}
   .profile{grid-template-columns:minmax(0,1fr)}
   .avatar{width:132px;margin-bottom:20px}
 
@@ -167,7 +179,14 @@ footer .in{max-width:1680px;margin:0 auto;padding:24px max(5vw,16px);display:fle
   <nav class="nav" aria-label="Sections">
     <a href="#projects">Projects</a>
     <a href="#accreditation">Accreditation</a>
-    <a href="#contact">Contact</a>
+    <div class="cmenu">
+      <button class="cbtn" id="cbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="cpop">Contact <span aria-hidden="true">▾</span></button>
+      <div class="cpop" id="cpop" hidden>
+        <a href="mailto:nick.o.stieve@gmail.com"><b>Email</b><small>nick.o.stieve@gmail.com</small></a>
+        <a href="tel:+491634271381"><b>Phone</b><small>+49 163 4271381</small></a>
+        <a href="https://www.linkedin.com/in/nick-stieve-61abb1286/" target="_blank" rel="noopener"><b>LinkedIn</b><small>Open my profile ↗</small></a>
+      </div>
+    </div>
   </nav>
 </div></header>
 
@@ -325,6 +344,12 @@ footer .in{max-width:1680px;margin:0 auto;padding:24px max(5vw,16px);display:fle
   document.getElementById('creds').innerHTML = creds.map(c =>
     `<li><b>${esc(c.name)}</b>${c.note ? `<span>${esc(c.note)}</span>` : ''}</li>`
   ).join('');
+  const cbtn = document.getElementById('cbtn'), cpop = document.getElementById('cpop');
+  const setMenu = open => { cpop.hidden = !open; cbtn.setAttribute('aria-expanded', String(open)); };
+  cbtn.addEventListener('click', e => { e.stopPropagation(); setMenu(cpop.hidden); });
+  document.addEventListener('click', e => { if (!cpop.hidden && !cpop.contains(e.target)) setMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !cpop.hidden) { setMenu(false); cbtn.focus(); } });
+  cpop.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
 }
 </script>
 </body>
