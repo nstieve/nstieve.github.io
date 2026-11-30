@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nick Stieve – Portfolio</title>
+<meta name="description" content="Nick Stieve – Business Administration (Finance), University of Mannheim. Finance models and project work samples.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, precise, recruiter-ready – a well-set CV, not a poster
+   IDEA: a two-column CV sheet: person on the left, work on the right, split by one anthracite rule
+   PICTURE: the large portrait circle and the work list beside it
+   COLOUR and TYPE: white ground, anthracite ink and rules; Space Grotesk titles, Inter text
+   LAYOUT: sketch layout – profile | projects (Finance, Engineering) / accreditation; stacks on phones */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#1b1e21);
+  --ink:light-dark(#1f2326,#eef0f1);
+  --anth:light-dark(#2f3437,#d9dcde);
+  --mut:light-dark(#62686d,#a3a9ae);
+  --line:light-dark(#dde0e2,#353a3e);
+  --soft:light-dark(#f4f5f6,#24282b);
+  --on:light-dark(#ffffff,#1b1e21);
+  --link:light-dark(#2f5d8a,#9cc0e6);
+  --linkbg:light-dark(#eef3f9,#22303d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .in{max-width:1680px;margin:0 auto;padding:0 max(5vw,16px);height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.mark{color:var(--link);white-space:nowrap;font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:18px;text-decoration:none;letter-spacing:-.01em}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{text-decoration:none;color:var(--link);padding:10px 12px;border-radius:8px;font-size:15px}
+.nav a:hover,.nav a:focus-visible{background:var(--linkbg)}
+
+/* sheet */
+.sheet{max-width:1680px;margin:0 auto;padding:0 max(3vw,16px);display:grid;grid-template-columns:minmax(280px,380px) minmax(0,1fr);min-height:calc(100vh - 64px)}
+.profile{padding:48px 40px 48px 0;position:sticky;top:64px;align-self:start}
+.work{border-left:2px solid var(--anth);padding:48px 0 64px clamp(28px,3vw,56px)}
+
+.avatar{width:min(180px,60vw);aspect-ratio:1;border-radius:50%;border:3px solid var(--anth);display:grid;place-items:center;background:var(--soft);overflow:hidden;margin-bottom:28px}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar span{font-family:"Space Grotesk",sans-serif;font-size:64px;font-weight:500;color:var(--anth)}
+.profile h1{font-size:clamp(36px,4vw,48px);letter-spacing:-.02em}
+.facts{list-style:none;padding:0;margin:20px 0 28px}
+.facts>li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}
+.facts>li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--anth);margin-top:9px}
+.facts b{font-weight:600}
+.facts small{display:block;color:var(--mut);font-size:14px}
+.bio{margin:14px 0 0;color:var(--mut);max-width:40ch}
+.uni{font-weight:500;color:var(--link);text-underline-offset:3px}
+.ranks{list-style:none;padding:0;margin:10px 0 6px;font-size:14px}
+.ranks li{padding:5px 0 5px 10px;border-left:2px solid var(--anth);margin:6px 0;display:block}
+.ranks b{display:block;font-weight:600}
+.ranks span{display:block;color:var(--mut);font-size:13px}
+.more{font-size:14px;color:var(--mut);text-underline-offset:3px;display:inline-block;padding:6px 0}
+.sub{margin:22px 0 10px;font-size:15px;font-weight:600;color:var(--mut);display:flex;align-items:center;gap:10px}
+.sub::after{content:"";flex:1;height:1px;background:var(--line)}
+.docs{list-style:none;padding:0;margin:0 0 4px;border-top:1px solid var(--line)}
+.docs li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ft{font-size:12px;font-weight:600;width:46px;text-align:center;padding:5px 0;border-radius:6px;border:1.5px solid var(--anth)}
+.docs .dn{font-weight:500}
+.docs .dn small{display:block;color:var(--mut);font-weight:400;font-size:13px}
+.docs .btn{min-height:40px;padding:0 14px;font-size:14px;white-space:nowrap}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:8px;border:1.5px solid var(--link);text-decoration:none;font-weight:500;font-size:15px;background:none;color:var(--link);cursor:pointer}
+.btn.fill{background:var(--link);color:var(--on)}
+.btn:hover{opacity:.85}
+.btn:focus-visible,.card summary:focus-visible,.nav a:focus-visible,.uni:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+.btn[aria-disabled=true]{border-style:dashed;border-color:var(--line);color:var(--mut);cursor:default;opacity:1}
+.mail{margin-top:14px;font-size:14px;color:var(--mut)}
+
+/* work column */
+.work h2{font-size:clamp(32px,3.6vw,44px);letter-spacing:-.02em}
+.lead{color:var(--mut);margin:10px 0 0;max-width:80ch}
+.group{margin-top:40px}
+.ghead{display:flex;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.ghead h3{font-size:22px}
+.ghead .tag{font-size:13px;font-weight:600;color:var(--on);background:var(--anth);padding:2px 8px;border-radius:5px}
+.ghead .n{margin-left:auto;color:var(--mut);font-size:14px}
+
+.card{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--bg);transition:border-color .2s}
+.card[open]{border-color:var(--anth)}
+.card summary{list-style:none;cursor:pointer;padding:16px 20px;display:grid;grid-template-columns:minmax(0,1fr) 170px 90px 32px;gap:4px 20px;align-items:center;border-radius:12px}
+.card summary::-webkit-details-marker{display:none}
+.card .t{color:var(--link);font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:18px;line-height:1.25}
+.card .m{color:var(--mut);font-size:14px}
+.card .y{color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums;text-align:right}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 170px 90px 32px;gap:20px;padding:0 21px 8px;font-size:13px;color:var(--mut)}
+.cols span:nth-child(3){text-align:right}
+.card .chev{grid-column:4;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--link);color:var(--link);display:grid;place-items:center;transition:transform .2s}
+.card[open] .chev{transform:rotate(45deg)}
+.card summary:hover{background:var(--linkbg)}
+.body{padding:4px 20px 20px;max-width:900px}
+.body p{margin:0 0 12px;max-width:68ch}
+.body ul.pts{margin:0 0 18px;padding-left:20px}
+.body li{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0;list-style:none}
+.chips li{font-size:13px;padding:3px 10px;border-radius:20px;background:var(--soft);margin:0}
+.empty{border:1.5px dashed var(--line);border-radius:12px;padding:18px 22px;color:var(--mut);font-size:15px}
+
+.rule{border:0;border-top:2px solid var(--anth);margin:56px 0 40px}
+.creds{list-style:none;padding:0;margin:24px 0 0}
+.creds li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.creds b{font-weight:600}
+.creds span{color:var(--mut);font-size:14px;grid-column:1}
+.creds time{grid-row:1/3;grid-column:2;font-variant-numeric:tabular-nums;color:var(--mut);white-space:nowrap;font-size:15px}
+
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+footer .in{max-width:1680px;margin:0 auto;padding:24px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+@media (max-width:1050px){
+  .card summary{padding:16px;grid-template-columns:minmax(0,1fr) 32px}
+  .card .m,.card .y{grid-column:1;text-align:left}
+  .card .chev{grid-column:2;grid-row:1/4}
+  .cols{display:none}
+  .docs li{grid-template-columns:auto minmax(0,1fr);}
+  .docs .btn{grid-column:2;justify-self:start}
+}
+@media (max-width:700px){
+  .sheet{grid-template-columns:minmax(0,1fr)}
+  .profile{position:static;padding:40px 0 32px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 24px;align-items:center}
+  .avatar{width:120px;margin:0}
+  .avatar span{font-size:38px}
+  .profile .rest{grid-column:1/-1}
+  .work{border-left:0;border-top:2px solid var(--anth);padding:40px 0 56px}
+}
+@media (max-width:600px){
+  .nav{flex-wrap:nowrap;gap:0}
+  .nav a{padding:10px 6px;font-size:14px;white-space:nowrap}
+  .profile{grid-template-columns:minmax(0,1fr)}
+  .avatar{width:132px;margin-bottom:20px}
+
+  .body{padding:0 18px 18px}
+}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="in">
+  <a class="mark" href="#top">Nick Stieve</a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#projects">Projects</a>
+    <a href="#accreditation">Accreditation</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</div></header>
+
+<main class="sheet" id="top">
+
+  <aside class="profile" id="contact">
+    <!-- Foto: Datei "photo.jpg" in den Ordner legen und die nächste Zeile ersetzen durch:
+         <div class="avatar"><img src="photo.jpg" alt="Nick Stieve"></div> -->
+    <div class="avatar" aria-hidden="true"><span>NS</span></div>
+    <div>
+      <h1>Nick Stieve</h1>
+      <p class="bio">Business Administration student at the University of Mannheim with a focus on finance, currently on exchange at the University of Florida. Interested in M&amp;A, corporate restructuring and strategic management.</p>
+    </div>
+    <div class="rest">
+      <ul class="facts">
+        <li><div><b>Bachelor of Science</b>
+          <small><a class="uni" href="https://www.bwl.uni-mannheim.de/en/about/about/rankings/" target="_blank" rel="noopener">University of Mannheim ↗</a> · 2024–2027</small>
+          <ul class="ranks">
+            <li><b>#1 in Germany</b> Accounting &amp; Finance <span>QS by Subject 2026</span></li>
+            <li><b>#33 worldwide</b> Business &amp; Economics <span>THE by Subject 2026</span></li>
+            <li><b>Triple accredited</b> AACSB · EQUIS · AMBA</li>
+          </ul>
+        </div></li>
+        <li><div><b>Business Administration</b><small>Focus: Finance</small></div></li>
+        <li><div><b>Exchange semester</b><small>University of Florida, USA</small></div></li>
+      </ul>
+      <div class="links">
+        <a class="btn fill" href="mailto:nick.o.stieve@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/nick-stieve-61abb1286/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <p class="mail">nick.o.stieve@gmail.com</p>
+    </div>
+  </aside>
+
+  <section class="work">
+    <div id="projects">
+      <h2>Projects / Work samples</h2>
+      <p class="lead">Data archive of my models and project work. Click a row for details and downloads.</p>
+      <div id="groups"></div>
+    </div>
+
+    <hr class="rule">
+
+    <div id="accreditation">
+      <h2>Accreditation</h2>
+      <ul class="creds" id="creds"></ul>
+    </div>
+  </section>
+</main>
+
+<footer><div class="in">
+  <span>© 2026 Nick Stieve</span>
+  <span>Built with AI-assisted coding</span>
+</div></footer>
+
+<script>
+{
+  /* ---- INHALT HIER BEARBEITEN ----
+     Aufbau: Kategorie (groups) -> Unterkategorie (subs) -> Projekt (items) -> Dokumente (docs).
+     Neues Dokument: Datei in den Ordner "models/" legen und einen Eintrag in "docs" anlegen.
+     ready: true, sobald die Datei wirklich hochgeladen ist (sonst steht dort "Coming soon"). */
+  const groups = [
+    {id:'fin', title:'Finance', tag:'FIN', subs:[
+      {title:'Valuation', items:[
+        {
+          title:'ASML Holding – DCF valuation',
+          type:'Excel model', year:'2026',
+          chips:['3-statement projections','WACC','DCF','Equity valuation'],
+          text:'Full valuation of ASML, the Dutch maker of lithography systems for chip production. The model projects the income statement and balance sheet, derives free cash flows and discounts them at the estimated WACC.',
+          points:[
+            'Income statement and balance sheet projections',
+            'WACC build-up (cost of equity and cost of debt)',
+            'DCF with terminal value and implied value per share'
+          ],
+          docs:[
+            {type:'XLSX', name:'ASML DCF model', note:'Full Excel model', file:'models/ASML_DCF_Valuation.xlsx', ready:false}
+          ]
+        }
+      ]}
+    ]},
+    {id:'eng', title:'Engineering', tag:'ENG', subs:[
+      {title:'Aircraft interiors', items:[
+        {
+          title:'Crew-rest module for a next-generation single-aisle aircraft',
+          type:'Concept project', year:'2026',
+          chips:['Aircraft interiors','LD3-45 container','Concept design'],
+          text:'A removable crew-rest module for a future narrowbody aircraft. It is built from a converted LD3-45 cargo container and loaded into the cargo hold only for long-haul flights.',
+          points:[],
+          docs:[]
+        }
+      ]}
+    ]}
+  ];
+
+  const creds = [
+    {name:'McKinsey Firsthand', note:'McKinsey & Company program for high-potential candidates', year:'2025'},
+    {name:'e-fellows.net scholarship', note:'Online scholarship and network', year:'2025'},
+    {name:'Studium Oecologicum', note:'Sustainability program, 6 ECTS, University of Mannheim', year:'2024–2025'},
+    {name:'MINT-EC Certificate', note:'Three-year science program, excellence stage (3/3)', year:'2024'}
+  ];
+  /* ---- ENDE INHALT ---- */
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  const doc = d => `<li>
+      <span class="ft">${esc(d.type)}</span>
+      <span class="dn">${esc(d.name)}<small>${esc(d.note || '')}</small></span>
+      ${d.ready
+        ? `<a class="btn fill" href="${esc(d.file)}" download>Download</a>`
+        : `<span class="btn" aria-disabled="true">Coming soon</span>`}
+    </li>`;
+
+  const card = p => `
+    <details class="card">
+      <summary>
+        <span class="t">${esc(p.title)}</span>
+        <span class="m">${esc(p.type)}${p.docs.length ? ' · ' + p.docs.length + (p.docs.length === 1 ? ' file' : ' files') : ''}</span>
+        <span class="y">${esc(p.year)}</span>
+        <span class="chev" aria-hidden="true">+</span>
+      </summary>
+      <div class="body">
+        <ul class="chips">${p.chips.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+        <p>${esc(p.text)}</p>
+        ${p.points.length ? `<ul class="pts">${p.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+        ${p.docs.length ? `<ul class="docs">${p.docs.map(doc).join('')}</ul>` : ''}
+      </div>
+    </details>`;
+
+  document.getElementById('groups').innerHTML = groups.map(g => {
+    const n = g.subs.reduce((k, s) => k + s.items.length, 0);
+    return `<div class="group">
+      <div class="ghead"><span class="tag">${esc(g.tag)}</span><h3>${esc(g.title)}</h3>
+        <span class="n">${n} ${n === 1 ? 'project' : 'projects'}</span></div>
+      <div class="cols" aria-hidden="true"><span>Project</span><span>Type</span><span>Year</span><span></span></div>
+      ${g.subs.length ? g.subs.map(s => `
+        <div class="sub">${esc(s.title)}</div>
+        ${s.items.length ? s.items.map(card).join('') : '<div class="empty">More coming soon.</div>'}
+      `).join('') : '<div class="empty">More coming soon.</div>'}
+    </div>`;
+  }).join('');
+
+  document.getElementById('creds').innerHTML = creds.map(c =>
+    `<li><b>${esc(c.name)}</b><span>${esc(c.note)}</span><time>${esc(c.year)}</time></li>`
+  ).join('');
+}
+</script>
+</body>
+</html>
