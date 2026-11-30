@@ -279,10 +279,11 @@ footer .in{max-width:1680px;margin:0 auto;padding:24px max(5vw,16px);display:fle
   ];
 
   const creds = [
-    {name:'McKinsey Firsthand', note:'McKinsey & Company program for high-potential candidates', year:'2025'},
-    {name:'e-fellows.net scholarship', note:'Online scholarship and network', year:'2025'},
-    {name:'Studium Oecologicum', note:'Sustainability program, 6 ECTS, University of Mannheim', year:'2024–2025'},
-    {name:'MINT-EC Certificate', note:'Three-year science program, excellence stage (3/3)', year:'2024'}
+    {name:'Fulbright Scholarship', note:''},
+    {name:'Otto Fricke Certificate for Social Engagement', note:'Awarded by Otto Fricke, Member of the German Bundestag'},
+    {name:'Karl von Frisch Prize', note:'Award for outstanding achievement in biology (Abitur)'},
+    {name:'MINT-EC Certificate', note:'Three-year science program, excellence stage (3/3)'},
+    {name:'Studium Oecologicum', note:'Sustainability program, 6 ECTS, University of Mannheim'}
   ];
   /* ---- ENDE INHALT ---- */
 
@@ -323,7 +324,7 @@ footer .in{max-width:1680px;margin:0 auto;padding:24px max(5vw,16px);display:fle
   }).join('');
 
   document.getElementById('creds').innerHTML = creds.map(c =>
-    `<li><b>${esc(c.name)}</b><span>${esc(c.note)}</span><time>${esc(c.year)}</time></li>`
+    `<li><b>${esc(c.name)}</b>${c.note ? `<span>${esc(c.note)}</span>` : ''}</li>`
   ).join('');
 }
 </script>
