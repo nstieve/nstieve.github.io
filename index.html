@@ -280,26 +280,27 @@ body{zoom:var(--z)}
         {
           title:'DCF valuation – ASML Holding',
           type:'Excel model', year:'2026',
-          chips:['3-statement projections','WACC','DCF','Equity valuation'],
-          text:'Full valuation of ASML, the Dutch maker of lithography systems for chip production. The model projects the income statement and balance sheet, derives free cash flows and discounts them at the estimated WACC.',
-          points:[
-            'Income statement and balance sheet projections',
-            'WACC build-up (cost of equity and cost of debt)',
-            'DCF with terminal value and implied value per share'
-          ],
+          chips:[],
+          text:'Three-stage DCF (2026E–2040E) at a 12.0% WACC. Implied value of €1,451 per share (exit multiple) and €606 (perpetuity growth) vs. a market price of €1,283.60.',
+          points:[],
           docs:[
-            {type:'XLSX', name:'ASML DCF model', note:'Full Excel model', file:'models/ASML_DCF_Valuation.xlsx', ready:false}
+            {type:'XLSX', name:'DCF model', note:'Projections, WACC, valuation, sensitivities', file:'models/ASML_DCF_Model_Nick_Stieve.xlsx', ready:true},
+            {type:'PDF', name:'Assumptions and results', note:'Reasoning behind the key inputs', file:'models/ASML_DCF_Reasoning_Nick_Stieve.pdf', ready:true}
           ]
         }
       ]},
       {title:'Portfolio', items:[
         {
           title:'Construction – Essential Industries Fund',
-          type:'Portfolio', year:'2026',
+          type:'Fund proposal', year:'2026',
           chips:[],
-          text:'Details and files coming soon.',
+          text:'Long-only fund across six essential sectors. Markowitz optimisation yields a 9-stock tangency portfolio with a Sharpe ratio of 1.50 (in-sample), plus risk analysis and benchmark back-test.',
           points:[],
-          docs:[]
+          docs:[
+            {type:'PDF', name:'Fund proposal', note:'Strategy, optimisation, risk, performance', file:'models/Essential_Industries_Fund_Proposal.pdf', ready:true},
+            {type:'PPTX', name:'Presentation', note:'28 slides', file:'models/Essential_Industries_Fund_Presentation.pptx', ready:true},
+            {type:'XLSX', name:'Optimisation model', note:'Returns, covariance matrix, efficient frontier', file:'models/Essential_Industries_Fund_Model.xlsx', ready:true}
+          ]
         }
       ]}
     ]},
@@ -332,7 +333,9 @@ body{zoom:var(--z)}
       <span class="ft">${esc(d.type)}</span>
       <span class="dn">${esc(d.name)}<small>${esc(d.note || '')}</small></span>
       ${d.ready
-        ? `<a class="btn fill" href="${esc(d.file)}" download>Download</a>`
+        ? (d.type === 'PDF'
+            ? `<a class="btn fill" href="${esc(d.file)}" target="_blank" rel="noopener">Open</a>`
+            : `<a class="btn fill" href="${esc(d.file)}" download>Download</a>`)
         : `<span class="btn" aria-disabled="true">Coming soon</span>`}
     </li>`;
 
