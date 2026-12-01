@@ -42,8 +42,8 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-heigh
 
 .nav{align-items:center}
 .cmenu{position:relative}
-.cbtn{font:inherit;font-size:15px;color:var(--link);background:none;border:0;padding:10px 12px;border-radius:8px;cursor:pointer;min-height:44px}
-.cbtn:hover,.cbtn[aria-expanded=true]{background:var(--linkbg)}
+.cbtn{font:inherit;font-size:15px;font-weight:500;color:var(--link);background:var(--linkbg);border:0;padding:10px 12px;border-radius:8px;cursor:pointer;min-height:44px}
+.cbtn:hover,.cbtn[aria-expanded=true]{background:light-dark(#e1eaf4,#2a3a4a)}
 .cbtn:focus-visible,.cpop a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 .cpop{position:absolute;right:0;top:calc(100% + 6px);min-width:260px;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.12);padding:6px;z-index:10}
 .cpop[hidden]{display:none}
@@ -91,6 +91,7 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-heigh
 .rk dt{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:18px;line-height:1.2;color:var(--anth)}
 .rk dd{margin:0;font-size:14px;line-height:1.35}
 .rk dd span{display:block;color:var(--mut);font-size:12.5px}
+.lor{margin-top:4px;width:100%}
 .rkline{margin:2px 0 0;font-size:13px;color:var(--mut)}
 .uni{font-family:Inter,system-ui,sans-serif;font-weight:500;font-size:16px;color:var(--link);text-decoration:none}
 .uni:hover{text-decoration:underline;text-underline-offset:4px}
@@ -251,11 +252,10 @@ body{zoom:var(--z)}
           </li>
         </ul>
       </section>
-      <div class="links">
-        <a class="btn fill" href="mailto:nick.o.stieve@gmail.com">Email me</a>
-        <a class="btn" href="https://www.linkedin.com/in/nick-stieve-61abb1286/" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-      <p class="mail">nick.o.stieve@gmail.com</p>
+      <!-- Empfehlungsschreiben: Datei als models/Letter_of_Recommendation.pdf hochladen,
+           dann die nächste Zeile ersetzen durch:
+           <a class="btn fill lor" href="models/Letter_of_Recommendation.pdf" target="_blank" rel="noopener">Letter of recommendation</a> -->
+      <span class="btn lor" aria-disabled="true">Letter of recommendation – coming soon</span>
     </div>
   </aside>
 
