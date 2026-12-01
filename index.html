@@ -196,7 +196,7 @@ body{zoom:var(--z)}
 /* Aufgeklapptes Projekt: hellblauer Kasten mit Animation */
 .card{margin-inline:-14px;padding-inline:14px;border-radius:10px;transition:background-color .3s ease}
 .card[open]{background:var(--linkbg);padding-block:4px 2px;margin-block:4px 8px}
-.card[open] .body{animation:reveal .35s ease both}
+.card[open] .body{animation:reveal .35s ease both;cursor:pointer}
 @keyframes reveal{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @supports (interpolate-size:allow-keywords){
   :root{interpolate-size:allow-keywords}
@@ -394,6 +394,12 @@ body{zoom:var(--z)}
   document.addEventListener('click', e => { if (!cpop.hidden && !cpop.contains(e.target)) setMenu(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !cpop.hidden) { setMenu(false); cbtn.focus(); } });
   cpop.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('click', e => {
+    const card = e.target.closest('details.card[open]');
+    if (!card || e.target.closest('summary, a, button')) return;
+    if (String(window.getSelection && window.getSelection()).trim()) return;
+    card.open = false;
+  });
 }
 </script>
 </body>
