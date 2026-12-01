@@ -66,6 +66,10 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-heigh
 .facts>li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--anth);margin-top:9px}
 .facts b{font-weight:600}
 .facts small{display:block;color:var(--mut);font-size:14px}
+.title{margin:8px 0 0;display:flex;flex-direction:column;gap:2px}
+.title .t1{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;font-size:20px;color:var(--anth);line-height:1.25}
+.title .t2{font-size:13px;letter-spacing:.04em;color:var(--mut)}
+.title::after{content:"";width:44px;height:2px;background:var(--anth);margin-top:12px}
 .bio{margin:14px 0 0;color:var(--mut);max-width:40ch}
 .deg>b{display:block;font-size:17px}
 .field{display:block;color:var(--ink);margin-bottom:6px}
@@ -210,12 +214,11 @@ body{zoom:var(--z)}
     <div class="avatar"><img src="photo.jpg" alt="Nick Stieve" width="600" height="600"></div>
     <div>
       <h1>Nick Stieve</h1>
+      <p class="title"><span class="t1">Bachelor of Science</span><span class="t2">Finance · Business Administration</span></p>
       <p class="bio">Committed, open-minded student at the University of Mannheim, one of Germany’s top-ranked business schools, and the University of Florida.</p>
     </div>
     <div class="rest">
       <section class="edu" aria-label="Education">
-        <h3 class="deg">Bachelor of Science<span>Finance, Business Administration</span></h3>
-
         <ul class="tl">
           <li>
             <div class="tl-head">
